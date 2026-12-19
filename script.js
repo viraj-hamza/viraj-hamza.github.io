@@ -56,6 +56,59 @@ form.addEventListener('submit', async (event) => {
   }
 });
 
+const lessonGalleryTrack = document.querySelector('#lesson-gallery-track');
+
+if (lessonGalleryTrack) {
+  const lessonSlides = [...lessonGalleryTrack.querySelectorAll('.lesson-slide')];
+  const lessonPrev = document.querySelector('#lesson-gallery-prev');
+  const lessonNext = document.querySelector('#lesson-gallery-next');
+  const lessonPosition = document.querySelector('#lesson-gallery-position');
+  let lessonIndex = 0;
+
+  const showLessonSlide = (index) => {
+    lessonIndex = (index + lessonSlides.length) % lessonSlides.length;
+    lessonSlides.forEach((slide, slideIndex) => {
+      const active = slideIndex === lessonIndex;
+      slide.hidden = !active;
+      slide.classList.toggle('active', active);
+      slide.setAttribute('aria-hidden', String(!active));
+    });
+    lessonPosition.textContent = `${lessonIndex + 1} of ${lessonSlides.length}`;
+  };
+
+  lessonPrev.addEventListener('click', () => showLessonSlide(lessonIndex - 1));
+  lessonNext.addEventListener('click', () => showLessonSlide(lessonIndex + 1));
+
+  lessonGalleryTrack.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      showLessonSlide(lessonIndex - 1);
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      showLessonSlide(lessonIndex + 1);
+    } else if (event.key === 'Home') {
+      event.preventDefault();
+      showLessonSlide(0);
+    } else if (event.key === 'End') {
+      event.preventDefault();
+      showLessonSlide(lessonSlides.length - 1);
+    }
+  });
+
+  let lessonTouchStartX = null;
+  lessonGalleryTrack.addEventListener('touchstart', (event) => {
+    lessonTouchStartX = event.changedTouches[0].clientX;
+  }, { passive: true });
+  lessonGalleryTrack.addEventListener('touchend', (event) => {
+    if (lessonTouchStartX === null) return;
+    const change = event.changedTouches[0].clientX - lessonTouchStartX;
+    if (Math.abs(change) > 50) showLessonSlide(lessonIndex + (change < 0 ? 1 : -1));
+    lessonTouchStartX = null;
+  }, { passive: true });
+
+  showLessonSlide(0);
+}
+
 const testimonialTrack = document.querySelector('#testimonial-track');
 const testimonialCards = [...testimonialTrack.querySelectorAll('.testimonial')];
 const testimonialPrev = document.querySelector('#testimonial-prev');
