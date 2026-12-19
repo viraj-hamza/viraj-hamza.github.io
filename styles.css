@@ -113,6 +113,25 @@ h1 em { color: var(--blue); font-weight: 500; }
 .lesson-strip { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; margin-top: 24px; color: #dfe7f4; font-size: .84rem; font-weight: 800; }
 .lesson-strip span::before { content: "✓"; margin-right: 8px; color: var(--cyan); }
 
+.lesson-gallery { margin-top: 56px; padding-top: 50px; border-top: 1px solid rgba(255,255,255,.14); }
+.lesson-gallery-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 36px; align-items: end; }
+.lesson-gallery-heading h3 { margin: 0 0 12px; font-size: clamp(2rem, 4vw, 3rem); }
+.lesson-gallery-heading > div:first-child > p:not(.lesson-gallery-label) { max-width: 780px; margin-bottom: 0; color: #b7c4da; }
+.lesson-gallery-label { margin: 18px 0 0; color: var(--cyan); font-size: .74rem; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+.lesson-gallery-controls { display: flex; align-items: center; gap: 12px; }
+.lesson-gallery-controls button { display: grid; width: 42px; height: 42px; place-items: center; color: white; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.28); border-radius: 50%; font: inherit; font-size: 1.15rem; font-weight: 800; cursor: pointer; }
+.lesson-gallery-controls button:hover { color: var(--ink); background: var(--cyan); border-color: var(--cyan); }
+.lesson-gallery-controls button:focus-visible { outline: 3px solid rgba(107,211,203,.34); outline-offset: 3px; }
+.lesson-gallery-controls span { min-width: 52px; color: #dfe7f4; font-size: .8rem; font-weight: 800; text-align: center; }
+.lesson-gallery-frame { max-width: 1040px; margin-top: 24px; overflow: hidden; background: white; border: 1px solid rgba(255,255,255,.18); border-radius: 4px; box-shadow: 0 22px 55px rgba(0,0,0,.18); }
+.lesson-gallery-frame:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
+.lesson-slide { margin: 0; background: white; }
+.lesson-slide[hidden] { display: none; }
+.lesson-image-link { display: grid; width: 100%; aspect-ratio: 16 / 9; padding: 12px; place-items: center; overflow: hidden; background: white; cursor: zoom-in; }
+.lesson-image-link img { width: 100%; height: 100%; object-fit: contain; }
+.lesson-image-link:focus-visible { outline: 4px solid var(--blue); outline-offset: -4px; }
+.lesson-slide figcaption { min-height: 60px; padding: 16px 20px; color: var(--ink); background: white; border-top: 1px solid var(--line); font-size: .9rem; }
+
 .results-section { background: #eef1f6; }
 .progress-panel { display: grid; grid-template-columns: .75fr 1.5fr; gap: 50px; align-items: center; padding: 42px; background: white; border: 1px solid var(--line); border-radius: 4px; box-shadow: var(--shadow); }
 .large-stat { margin-bottom: 8px; font-size: 1.6rem; line-height: 1.15; }
@@ -219,6 +238,11 @@ input:focus, select:focus, textarea:focus { outline: 3px solid rgba(39,94,231,.1
   .method-grid li { min-height: 0; }
   .method-grid li:last-child { grid-column: auto; min-height: 0; }
   .method-grid h3 { margin-top: 20px; }
+  .lesson-gallery { margin-top: 40px; padding-top: 36px; }
+  .lesson-gallery-heading { grid-template-columns: 1fr; gap: 20px; }
+  .lesson-gallery-controls { justify-self: start; }
+  .lesson-image-link { padding: 6px; }
+  .lesson-slide figcaption { min-height: 0; padding: 14px 16px; font-size: .84rem; }
   .progress-panel { padding: 24px; }
   .grade-journey { display: grid; grid-template-columns: 1fr; min-height: 0; }
   .range-row { grid-template-columns: 1fr; gap: 7px; }
